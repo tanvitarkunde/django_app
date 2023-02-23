@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Canvas Example</title>
+    <style>
+      @media (max-width: 1520px){
+          .goal-card,.position-card{
+              /* float: left; */
+              /* width:100%; */
+              position: fixed;
+              left:0;
+              margin-top:20px;
+          }
+  
+      }
+      /* div {
+          width: 50%;
+          margin: 0 auto;
+      } */
+  </style>
+</head>
+
+<body>
+    <!-- <div height: 750px; width: 1550x;> -->
+        
+    <canvas id="canvas" height="750" width="800" style="border: 5px; border-style:solid; border-color: black;"></canvas>
+    <!-- </div> -->
+
+    <div class=" goal-card" style="height: 300px; width:700px; float: right; background-color: bisque;">
+        <div style="text-transform:uppercase;text-align:center" > <h2>Goal positions</h2> </div>
+          <div style="display:flex;flex-flow:wrap;width:100%;">
+            <div style="width:100%;text-align:center; background-color: azure; " >
+              <label><h3>Robot A</h3></label>
+              <p>hello</p>
+              <!-- <%= for i <- @robotA_goals do %>
+                <div><%= i %></div>
+              <% end %> -->
+            </div>
+            <!-- <div  style="width:50%">
+              <label>Robot B</label>
+              <%= for i <- @robotB_goals do %>
+              <div><%= i %></div>
+              <% end %>
+            </div> -->
+          </div>
+          <div class="position-card" style="height: 400px; width:700px; float: right; margin-top:5cm;background-color: aquamarine;">
+            <div style="text-transform:uppercase;text-align:center" > <h2>Start position</h2> </div>
+            <!-- <form phx-submit="start_clock" style="width:100%;display:flex;flex-flow:row wrap;"></form> -->
+             <form style="width:100%;display:flex;flex-flow:row wrap;" method="post">
+              {% csrf_token %}
+              <div style="width:100%;padding:10px">
+                <h4>Start Position</h4><br>
+                <input name="robotA_start" style="background-color:white; width:500px; height: 30px;" value="" required>
+
+                <h4>End position</h4><br>
+                <input name="robotA_end" style="background-color:white; width:500px; height: 30px;" value="" required>
+              </div>
+
+  
+              <!-- <div style="width:100%; padding:10px">
+                <label>Robot B</label>
+                <input name="robotB_start" style="background-color:white;" value={"#{@robotB_start}"} required>
+              </div> -->
+  
+              <button  id="start-btn" type="submit" style="margin-left:10px;">
+                <svg xmlns="http://www.w3.org/2000/svg" style="height:40px;width:40px;margin:auto" viewBox="0 0 20 20" fill="green">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                </svg>
+              </button>
+  
+              <button phx-click="stop_clock" id="stop-btn" type="button" style="margin-left:10px;">
+                <svg xmlns="http://www.w3.org/2000/svg" style="height:40px;width:40px;margin:auto" viewBox="0 0 20 20" fill="red">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </form> 
+          </div>  
+          <!-- <h2>{{start}},{{end}}</h2> -->
+
+    </div>
+    <script>
+            // canvas logic here
+            var canvas = document.getElementById('canvas');
+            var context = canvas.getContext('2d');
+            
+            context.beginPath();
+            context.lineTo(50, 400);
+            context.lineTo(650, 400);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(45,395,12,12);
+            context.stroke();
+
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(645,395,12,12);
+            context.stroke();
+            // ........................................ 2
+            context.beginPath();
+            context.lineTo(190, 400);
+            context.lineTo(190, 510);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(185,395,12,12);
+            context.stroke();
+
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(185,505,12,12);
+            context.stroke();
+
+            // .............................................2
+
+            context.beginPath();
+            context.lineTo(300, 400);
+            context.lineTo(300, 290);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            context.stroke();
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(295,395,12,12);
+            context.stroke()
+
+            context.beginPath();
+            context.lineTo(300, 400);
+            context.lineTo(300, 510);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+
+            context.stroke();
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(295,285,12,12);
+            context.stroke()
+
+            context.stroke();
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(295,500,12,12);
+            context.stroke()
+
+            // ..............................................2
+
+            
+            context.beginPath();
+            context.lineTo(410, 400);
+            context.lineTo(410, 290);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            context.stroke();
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(405,285,12,12);
+            context.stroke()
+
+            context.beginPath();
+            context.lineTo(410, 400);
+            context.lineTo(410, 510);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+
+            context.stroke();
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(405,510,12,12);
+            context.stroke()
+
+            context.stroke();
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(405,395,12,12);
+            context.stroke()
+            
+            // ..........................................2
+
+            context.beginPath();
+            context.lineTo(530, 400);
+            context.lineTo(530, 290);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            context.stroke();
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(525,285,12,12);
+            context.stroke()
+
+            context.beginPath();
+            context.lineTo(530, 400);
+            context.lineTo(530, 510);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+
+            context.stroke();
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(525,510,12,12);
+            context.stroke()
+
+            context.stroke();
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(525,395,12,12);
+            context.stroke()
+            
+            
+            // ..........................................
+        //    5
+            context.beginPath();
+            context.lineTo(50, 400);
+            context.lineTo(50, 205);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            context.stroke();
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(45,200,12,12);
+            context.stroke()
+
+            // 2
+            context.beginPath();
+            context.lineTo(50, 205);
+            context.lineTo(160, 205);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            context.stroke();
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(155,200,12,12);
+            context.stroke()
+            // ................................................3
+
+            context.beginPath();
+            context.lineTo(50, 205);
+            context.lineTo(50, 90);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            context.stroke();
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(45,85,12,12);
+            context.stroke()
+
+            // ........................................................6
+            context.beginPath();
+            context.lineTo(50, 400);
+            context.lineTo(50, 680);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(45,675,12,12);
+            context.stroke();
+
+            // ..........................................................5
+            context.beginPath();
+            context.lineTo(50, 680);
+            context.lineTo(260, 680);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(255,675,12,12);
+            context.stroke();
+            // ....................................................2
+            context.beginPath();
+            context.lineTo(260, 570);
+            context.lineTo(260, 680);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(255,570,12,12);
+            context.stroke();
+
+            // .................................................9
+            context.beginPath();
+            context.lineTo(260, 680);
+            context.lineTo(625, 680);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            context.beginPath();
+            context.fillStyle = "black";
+            context.fillRect(625,675,12,12);
+            context.stroke();
+
+            // ...................................................8
+            context.beginPath();
+            context.lineTo(650, 400);
+            context.lineTo(630, 680);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            // ...................................................15
+            // context.beginPath();
+            // context.lineTo(300, 130);
+            // context.lineTo(1100, 130);
+            // context.strokeStyle = "black";
+            // context.lineWidth = 4;
+            // context.stroke();
+
+            context.beginPath();
+            context.lineTo(650, 400);
+            context.lineTo(650, 200);
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            context.beginPath();
+            //  context.arc(1200, 200,  , 0, Math.PI, true);
+            context.bezierCurveTo(50, 90, 600, 15 , 650, 200)
+            context.strokeStyle = "black";
+            context.lineWidth = 4;
+            context.stroke();
+
+            // ..................... 
+
+
+
+
+
+
+             
+    </script>
+    <!-- <h1>Hello</h1> -->
+</body>
+</html>
